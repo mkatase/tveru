@@ -1,4 +1,5 @@
 @note
+- Edit Time: 2026-12-01 Update for TVer December 2026 UI & URL query changes
 - Edit Time: 2026-06-25 First Edit
 - mdivide -l en -i ./CHANGELOG.txt -o ./CHAGELOG.md
 @end
@@ -10,6 +11,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+@end
+#-------------------------------------------------------------------------------------
+@common
+## [0.4.0] - 2026-12-01
+### Changed
+@end
+@en
+- Adapted scraping selectors and URL parameters (`type=episode`, `network=`) to TVer's December 2026 DOM and routing updates.
+- Swapped `Title` and `SubTitle` selectors and switched to partial-match CSS selectors to tolerate CSS Modules hash updates.
+- Improved episode coverage under infinite-scroll pagination by querying multiple sort orders (`newest`, `ending_soon`, `popularity`).
+
+@end
+@jp
+- 2026年12月のTVerのDOM構造およびURLクエリ仕様変更に対応（`type=episode` の明示指定、および局指定パラメータを `tvnetwork=` から `network=` へ変更）。
+- カード要素内の番組名（`SubTitle`）とエピソード名（`Title`）のセレクタ反転に対応し、CSS Modulesのハッシュ変更に耐えうる部分一致セレクタへ移行。
+- 無限スクロール化による初期100件制限を補完するため、複数のソート順（`newest`、`ending_soon`、`popularity`）を巡回してマージするよう取得ロジックを刷新。
 
 @end
 #-------------------------------------------------------------------------------------

@@ -10,10 +10,15 @@ pub async fn get_scripts_two(driver: &WebDriver, genre: &str, is_full: bool) -> 
     let mut list: Vec<Element> = Vec::new();
 
     // 巡回するターゲット（クエリパラメータ）のリストを確定
+    let sorts = ["newest", "ending_soon", "popularity"];
     let targets: Vec<String> = if is_full {
-        constants::NETWORKS.iter().map(|net| format!("?tvnetwork={}", net)).collect()
+        constants::NETWORKS.iter()
+            .flat_map(|net| sorts.iter().map(move |s| format!("?type=episode&sort={}&network={}", s, net)))
+            .collect()
     } else {
-        vec![String::new()] // Partialモード（クエリなし無条件）
+        sorts.iter()
+            .map(|s| format!("?type=episode&sort={}", s))
+            .collect()
     };
 
     // 🎨 Indicatifのマルチバーを関数内部に生成
@@ -28,6 +33,7 @@ pub async fn get_scripts_two(driver: &WebDriver, genre: &str, is_full: bool) -> 
     // 確定したターゲット分だけループを回す
     for query in targets {
         let url = format!("{}/tags/{}{}", constants::URL_BASE, genre, query);
+        println!("{}", url);
         driver.goto(&url).await?;
         // 🎯 明示的な「遅延」部分
         // 要素が出現するまで、最大「5秒間」待つ

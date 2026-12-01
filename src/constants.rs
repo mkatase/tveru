@@ -24,12 +24,12 @@ pub const DETOX_DICTIONARY: [(&str, &str); 24] = [
 ];
 
 pub const SCRIPT_A: &str =
-    r"return Array.from(document.querySelectorAll('.ContentCard_root__tVcTy')).map(el => {
-        const title    = el.querySelector('.Title_root__4Nr7I')?.innerText || '';
-        const subTitle = el.querySelector('.SubTitle_root__K_Y7n')?.innerText || '';
-        const badge    = el.querySelector('.Badge_label__BTVQW')?.innerText || '';
-        const subInfos = Array.from(el.querySelectorAll('.SubInfo_root__KjyCp')).map(s => s.innerText);
+    r#"return Array.from(document.querySelectorAll('[class*="ContentCard_root__"]')).map(el => {
+        const title    = el.querySelector('[class*="SubTitle_root__"]')?.innerText || '';
+        const subTitle = el.querySelector('[class*="Title_root__"]:not([class*="SubTitle_"])')?.innerText || '';
+        const badge    = el.querySelector('[class*="Badge_label__"]')?.innerText || '';
+        const subInfos = Array.from(el.querySelectorAll('[class*="SubInfo_root__"]')).map(s => s.innerText);
         const url      = el.getAttribute('href') || '';
-        const image    = el.querySelector('.Thumbnail_img__DBLSJ').getAttribute('src') || '';
+        const image    = el.querySelector('[class*="Thumbnail_img__"]')?.getAttribute('src') || '';
         return { title, sub_title: subTitle, badge, sub_infos: subInfos, url, image };
-   });";
+   });"#;
