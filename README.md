@@ -9,7 +9,7 @@ TVerの番組一覧（ドラマ）をコンソールで閲覧するためのCLI�
 
 ## 環境
 - cargo 1.100.1 on Fedora 45 (7.3.6-300)
-- chromedriver 158.0.8127.88
+- chromedriver 158.0.8127.107
 - mpv 0.41.0
 - yt-dlp 2026.11.23
 
