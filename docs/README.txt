@@ -1,4 +1,5 @@
 @note
+- Edit Date: 2026-12-23 Update kernel version
 - Edit Date: 2026-12-19 Update tool version
 - Edit Date: 2026-12-16 Update kernel version
 - Edit Date: 2026-12-14 Update tool version
@@ -86,7 +87,7 @@ TVerの番組一覧（ドラマ）をコンソールで閲覧するためのCLI�
 ## 環境
 @end
 @common
-- cargo 1.100.1 on Fedora 45 (7.3.9-300)
+- cargo 1.100.1 on Fedora 45 (7.3.10-300)
 - chromedriver 159.0.8154.107
 - mpv 0.41.0
 - yt-dlp 2026.12.12
