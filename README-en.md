@@ -9,7 +9,7 @@ A lightweight, keyboard-driven TVer drama aggregator and streaming CLI utility.
 
 ## Environment
 - cargo 1.100.1 on Fedora 45 (7.3.10-300)
-- chromedriver 159.0.8154.107
+- chromedriver 159.0.8154.112
 - mpv 0.41.0
 - yt-dlp 2026.12.12
 
